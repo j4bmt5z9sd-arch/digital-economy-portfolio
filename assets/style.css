@@ -215,7 +215,7 @@ main{margin-left:var(--rail-w);padding:0 48px}
 
 /* 打印 */
 @media print{
-  .rail,.progress,.scroll-hint,.lb__close{display:none}
+  .rail,.progress,.scroll-hint,.lb__close,.admin-fab{display:none}
   main{margin:0;padding:0}
   .hero{min-height:auto}
   .sec{padding-top:28px;break-inside:avoid}
@@ -380,6 +380,20 @@ main{margin-left:var(--rail-w);padding:0 48px}
 .gb__meta b{font-weight:500;color:var(--ink)}
 .gb__item p{margin:0;font-size:14px;color:#555;line-height:1.85;word-break:break-word}
 .gb__empty{font-size:13px;color:var(--mute);padding:14px 0}
+
+/* 前台悬浮后台入口（所有屏幕尺寸可见） */
+.admin-fab{
+  position:fixed;right:22px;top:18px;z-index:75;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border:1px solid var(--ink);border-radius:999px;
+  background:var(--paper);color:var(--ink);text-decoration:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  box-shadow:0 6px 22px rgba(0,0,0,.08);
+  transition:background .2s,color .2s,transform .2s;
+}
+.admin-fab i{font-style:normal;transition:transform .2s}
+.admin-fab:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
+.admin-fab:hover i{transform:translateX(3px)}
 
 /* 页脚：后台入口 + 邮箱链接 */
 .foot__admin{color:var(--mute);border-bottom:1px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
