@@ -1,0 +1,8 @@
+# 运行时生成的凭据与口令，不提交
+data/auth.json
+data/secret.key
+data/admin-password.txt
+
+# 依赖与系统文件
+node_modules/
+.DS_Store

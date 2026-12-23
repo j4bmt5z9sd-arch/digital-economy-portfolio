@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: digital-economy-portfolio
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      # 管理员口令：部署时在 Render 控制台填写（不要写进仓库）
+      - key: ADMIN_PASSWORD
+        sync: false
