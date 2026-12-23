@@ -107,6 +107,7 @@
     <button type="submit">进入</button>
     <p class="msg" id="loginMsg"></p>
   </form>
+  <p class="msg" id="loginHint" style="display:none"></p>
   <a class="back" href="../index.html">← 返回站点</a>
 </section>
 
@@ -208,6 +209,7 @@
     });
   }
   function api(method, url, body) {
+    if (GH_MODE) return ghApi(method, url, body);
     return fetch(withShare(url), {
       method: method,
       headers: body ? { 'Content-Type': 'application/json' } : {},
@@ -218,6 +220,118 @@
         return data;
       });
     });
+  }
+
+  /* ---------------- GitHub 静态模式（纯静态托管、没有 Node 后端时） ----------------
+     用浏览器直接调用 GitHub API（Contents），读写仓库里的 data/content.json、
+     data/messages.json；Token 只保存在本机 localStorage。 */
+  var GH_MODE = false;
+  var GH_TOKEN_KEY = 'portfolio_admin_token';
+  var GH = (function () {
+    var parts = location.pathname.split('/').filter(Boolean);
+    return {
+      owner: location.hostname.split('.')[0] || '',
+      repo: parts.length ? parts[0] : '',
+      branch: 'main',
+      token: ''
+    };
+  })();
+  var ghCache = { contentSha: null, msgSha: null };
+
+  function ghHeaders() {
+    return {
+      'Authorization': 'Bearer ' + GH.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function utf8ToB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function ghUrl(path) {
+    return 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + path;
+  }
+  function ghGetFile(path) {
+    return fetch(ghUrl(path) + '?ref=' + GH.branch, { headers: ghHeaders() }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (r.status === 404) return { missing: true };
+        if (!r.ok) throw new Error(data.message || ('GitHub API HTTP ' + r.status));
+        return { sha: data.sha, text: b64ToUtf8(data.content || '') };
+      });
+    });
+  }
+  function ghPutFile(path, text, sha, message) {
+    var payload = { message: message, content: utf8ToB64(text), branch: GH.branch };
+    if (sha) payload.sha = sha;
+    return fetch(ghUrl(path), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(payload) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) throw new Error(data.message || ('GitHub API HTTP ' + r.status));
+        return data;
+      });
+    });
+  }
+  function ghApi(method, url, body) {
+    if (url === '/api/content' && method === 'GET') {
+      return ghGetFile('data/content.json').then(function (f) {
+        if (f.missing) throw new Error('仓库中缺少 data/content.json');
+        ghCache.contentSha = f.sha;
+        return JSON.parse(f.text);
+      });
+    }
+    if (url === '/api/content' && method === 'PUT') {
+      return ghPutFile('data/content.json', JSON.stringify(body, null, 2) + '\n', ghCache.contentSha, '后台更新站点内容').then(function (d) {
+        if (d.content && d.content.sha) ghCache.contentSha = d.content.sha;
+        return { ok: true };
+      });
+    }
+    if (url.indexOf('/api/messages') === 0 && method === 'GET') {
+      return ghGetFile('data/messages.json').then(function (f) {
+        var items = [];
+        if (!f.missing) {
+          ghCache.msgSha = f.sha;
+          try { items = JSON.parse(f.text) || []; } catch (e) { items = []; }
+        }
+        return { items: items };
+      });
+    }
+    if (url.indexOf('/api/messages') === 0 && method === 'DELETE') {
+      var m = /[?&]id=([^&]+)/.exec(url);
+      var id = m ? decodeURIComponent(m[1]) : '';
+      return ghGetFile('data/messages.json').then(function (f) {
+        var items = [];
+        if (!f.missing) {
+          ghCache.msgSha = f.sha;
+          try { items = JSON.parse(f.text) || []; } catch (e) { items = []; }
+        }
+        var next = items.filter(function (it) { return it.id !== id; });
+        return ghPutFile('data/messages.json', JSON.stringify(next, null, 2) + '\n', ghCache.msgSha, '后台删除留言').then(function (d) {
+          if (d.content && d.content.sha) ghCache.msgSha = d.content.sha;
+          return { ok: true };
+        });
+      });
+    }
+    if (url === '/api/stats' && method === 'GET') {
+      return Promise.all([ghGetFile('data/stats.json'), ghGetFile('data/messages.json')]).then(function (res) {
+        var stats = {};
+        var msgs = [];
+        try { stats = JSON.parse(res[0].text || '{}'); } catch (e) {}
+        try { msgs = JSON.parse(res[1].text || '[]'); } catch (e) {}
+        return { visits: stats.visits || 0, messages: msgs.length, since: stats.since || '静态模式' };
+      });
+    }
+    if (url === '/api/password' && method === 'POST') {
+      return Promise.reject(new Error('GitHub 模式下无需口令，请直接在 GitHub 管理 Token'));
+    }
+    return Promise.reject(new Error('GitHub 静态模式不支持该操作'));
   }
   function el(tag, props, text) {
     var n = document.createElement(tag);
@@ -271,10 +385,61 @@
     loadAll();
   }
 
+  function ghVerifyToken(token) {
+    var h = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+    return fetch('https://api.github.com/user', { headers: h }).then(function (r) {
+      if (r.status === 401) throw new Error('Token 无效或已过期');
+      if (!r.ok) throw new Error('GitHub API HTTP ' + r.status);
+      return r.json();
+    }).then(function () {
+      return fetch('https://api.github.com/repos/' + GH.owner + '/' + GH.repo, { headers: h });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('无法访问仓库 ' + GH.owner + '/' + GH.repo + '（Token 需要本仓库 Contents 读写权限）');
+      return true;
+    });
+  }
+
+  function enterGitHubMode() {
+    GH_MODE = true;
+    var inputEl = document.querySelector('#loginForm input[name="password"]');
+    inputEl.type = 'text';
+    inputEl.placeholder = 'GitHub Token（ghp_… 或 github_pat_…）';
+    inputEl.setAttribute('autocomplete', 'off');
+    var hint = $('#loginHint');
+    hint.style.display = 'block';
+    hint.innerHTML = '当前是 GitHub Pages 静态模式：后台通过 GitHub API 直接把 data/content.json 提交回仓库，保存后约 1 分钟 Pages 自动更新。请先到 ' +
+      '<a href="https://github.com/settings/tokens/new?scopes=repo&description=digital-economy-portfolio-admin" target="_blank" rel="noopener">GitHub 创建 Token</a>' +
+      '（勾选 repo，或细粒度 Token 仅授权本仓库 Contents 读写），粘贴进来进入。Token 只保存在本机浏览器。';
+    var safetyBtn = document.querySelector('#tabs button[data-tab="safety"]');
+    if (safetyBtn) safetyBtn.style.display = 'none';
+    var saved = localStorage.getItem(GH_TOKEN_KEY) || '';
+    if (saved) {
+      ghVerifyToken(saved).then(function () {
+        GH.token = saved;
+        inputEl.value = saved;
+        showApp();
+      }).catch(function () {
+        localStorage.removeItem(GH_TOKEN_KEY);
+      });
+    }
+  }
+
   $('#loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var pwd = this.elements.password.value;
     $('#loginMsg').textContent = '验证中…';
+    if (GH_MODE) {
+      var token = pwd.trim();
+      ghVerifyToken(token).then(function () {
+        GH.token = token;
+        localStorage.setItem(GH_TOKEN_KEY, token);
+        $('#loginMsg').textContent = '';
+        showApp();
+      }).catch(function (err) {
+        $('#loginMsg').textContent = '登录失败：' + err.message;
+      });
+      return;
+    }
     api('POST', '/api/login', { password: pwd }).then(function () {
       showApp();
     }).catch(function (err) {
@@ -283,12 +448,23 @@
   });
 
   $('#logout').addEventListener('click', function () {
+    if (GH_MODE) {
+      localStorage.removeItem(GH_TOKEN_KEY);
+      location.reload();
+      return;
+    }
     api('POST', '/api/logout', {}).then(function () { location.reload(); });
   });
 
-  api('GET', '/api/session').then(function (s) {
-    if (s.admin) showApp();
-  }).catch(function () {});
+  // 先探测 Node 后端；没有后端（GitHub Pages 等纯静态托管）则进入 GitHub 模式
+  fetch(withShare('/api/session'), { headers: { Accept: 'application/json' } }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (s) {
+    if (s && s.admin) showApp();
+  }).catch(function () {
+    enterGitHubMode();
+  });
 
   /* ---------------- 站点信息 ---------------- */
   function renderSite() {
@@ -510,7 +686,7 @@
     btn.disabled = true;
     $('#dirty').textContent = '保存中…';
     api('PUT', '/api/content', content).then(function () {
-      markSaved('已保存 · ' + new Date().toLocaleTimeString('zh-CN'));
+      markSaved((GH_MODE ? '已提交到 GitHub（Pages 约 1 分钟后更新）· ' : '已保存 · ') + new Date().toLocaleTimeString('zh-CN'));
     }).catch(function (err) {
       $('#dirty').textContent = '保存失败：' + err.message;
       btn.disabled = false;

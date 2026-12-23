@@ -234,15 +234,23 @@
   }
 
   /* ---------------- 启动 ---------------- */
-  api.get('/api/content').then(function (content) {
+  function applyContent(content) {
     if (!content || !content.site) return;
     renderHero(content.site);
     renderWorks(content.works);
     renderHonors(content.honors);
     renderContact(content.contact);
     document.documentElement.setAttribute('data-cms', 'on');
-  }).catch(function () {
-    /* 静态托管时静默回退 */
+  }
+
+  // 优先走 Node 后端；纯静态托管（GitHub Pages）时直接读取仓库里的 data/content.json
+  api.get('/api/content').then(applyContent).catch(function () {
+    fetch('data/content.json', { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(applyContent).catch(function () {
+      /* 既无后端也无 JSON 时保持静态文案 */
+    });
   });
 
   initGuestbook();

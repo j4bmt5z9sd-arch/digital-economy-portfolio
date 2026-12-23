@@ -43,8 +43,19 @@ ADMIN_PASSWORD=你的口令 node server.js
 - 免费实例的文件系统是临时的：部署期间在后台改的内容、留言、统计写入当前实例，**重新部署或实例重启后恢复为仓库 `data/` 里的初始值**。如需长期保存，可改用带持久磁盘的方案或定期导出；
 - 运行时会生成 `data/auth.json`、`data/secret.key`、`data/admin-password.txt`，这些文件已在 `.gitignore` 中排除，不会提交。
 
-## 关于 GitHub Pages
+## 关于 GitHub Pages（无需服务器的后台）
 
-仓库同时保留 GitHub Pages 静态托管（`main` 分支根目录）：Pages 只能提供静态文件，无法执行 `server.js`，因此后台登录、留言板、访问统计在 Pages 上不可用；完整功能请使用上面的 Node 托管地址。若已有 Node 托管，建议关闭 Pages 以免混用。
+GitHub Pages 不能运行 `server.js`，但后台页面 `admin/` 会自动识别环境：
+
+- **有 Node 后端**（本地 / Render 等）：用管理员口令登录，走 `/api/*`；
+- **纯静态托管**（GitHub Pages）：自动进入「GitHub 模式」——登录框直接粘贴 GitHub Token，后台通过 GitHub API 把修改提交到仓库的 `data/content.json`，Pages 约 1 分钟后自动更新；前台 `assets/hydrate.js` 读取同一份 `data/content.json` 覆盖静态文案。
+
+GitHub 模式使用方式：
+
+1. 打开 https://github.com/settings/tokens/new?scopes=repo&description=digital-economy-portfolio-admin 创建 Token（勾选 `repo`）；或创建细粒度 Token，仅授权本仓库的 `Contents: Read and write`。
+2. 打开 `https://j4bmt5z9sd-arch.github.io/digital-economy-portfolio/admin/`，粘贴 Token 进入。
+3. 修改站点信息 / 作品 / 荣誉与联系后点「保存」，即产生一次 GitHub 提交；Token 只保存在当前浏览器的 localStorage，可随时点「退出」清除。
+
+说明：纯静态模式下，访客留言与访问计数无法写入服务器，前台会自动隐藏留言区；如需留言板与统计，请使用 Node 后端部署。
 
 页面中的作品配图与档案文件均来自本人课程作业与作品，仅作展示用途。
