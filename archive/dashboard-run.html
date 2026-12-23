@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字经济运行看板 2020—2024</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#F2F4F7;color:#1C1C1C;line-height:1.6;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:28px 20px 48px}
+  .page{max-width:1180px;margin:0 auto}
+  header{margin-bottom:20px;padding:0 4px}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;color:#8C6B3E;font-weight:600;margin-bottom:6px}
+  h1{font-size:25px;font-weight:600;color:#1A3A6B;letter-spacing:-.01em}
+  .sub{font-size:13px;color:#5F6B73;margin-top:6px}
+  .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 14px}
+  .kc{background:#fff;border:1px solid #E6EAEE;border-radius:12px;padding:16px 18px}
+  .kc .lab{font-size:12px;color:#5F6B73;margin-bottom:6px}
+  .kc .num{font-size:27px;font-weight:600;color:#1A3A6B;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kc .num small{font-size:13px;font-weight:400;color:#5F6B73;margin-left:3px}
+  .kc .delta{font-size:12px;margin-top:6px;color:#0F6E56}
+  .kc .delta.warn{color:#BA7517}
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+  .card{background:#fff;border:1px solid #E6EAEE;border-radius:12px;padding:18px 20px 14px;min-width:0}
+  .card h2{font-size:13.5px;font-weight:600;color:#1A3A6B;margin-bottom:2px}
+  .card .cap{font-size:11.5px;color:#8A949C;margin-bottom:10px}
+  .s8{grid-column:span 8} .s4{grid-column:span 4} .s6{grid-column:span 6} .s12{grid-column:span 12}
+  .legend{display:flex;gap:18px;font-size:11.5px;color:#5F6B73;margin-bottom:2px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:2px;background:#B5D4F4}
+  .sl{width:15px;height:2.5px;background:#0F6E56;position:relative}
+  .sl::after{content:"";position:absolute;left:4px;top:-2.5px;width:7px;height:7px;border-radius:50%;background:#fff;border:2px solid #0F6E56}
+  .ax{font-size:11px;fill:#8A949C;font-family:inherit}
+  .ax3{font-size:10.5px;fill:#A6AEB5;font-family:inherit}
+  .ax.teal{fill:#0F6E56}
+  .val{font-size:12px;font-weight:600;font-family:inherit}
+  .val.navy{fill:#1A3A6B} .val.teal{fill:#0F6E56}
+  .seg{font-size:12.5px;font-weight:600;font-family:inherit}
+  .plist{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .plist li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+            padding-bottom:9px;border-bottom:1px dashed #E6EAEE;font-size:12.5px;color:#3A4A56}
+  .plist li:last-child{border-bottom:none;padding-bottom:0}
+  .plist b{font-size:15px;font-weight:600;color:#1A3A6B;font-variant-numeric:tabular-nums}
+  .plist em{font-style:normal;color:#8A949C;font-size:11.5px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  th{background:#1A3A6B;color:#fff;font-weight:500;text-align:left;padding:8px 10px;font-size:11.5px}
+  td{padding:8px 10px;border-bottom:1px solid #EDF0F3}
+  td.n{font-variant-numeric:tabular-nums}
+  tbody tr:nth-child(even){background:#FAFBFC}
+  footer{margin-top:16px;padding:14px 4px 0;border-top:1px solid #E0E5EA;font-size:11.5px;color:#8A949C;line-height:1.75}
+  footer b{color:#5F6B73;font-weight:600}
+  @media (max-width:900px){
+    .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .s8,.s4,.s6{grid-column:span 12}
+  }
+  @media print{body{background:#fff;padding:0}.card,.kc{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow">数 字 经 济 · 运 行 看 板</p>
+    <h1>数字经济规模、结构与转型进度</h1>
+    <p class="sub">口径：中国信息通信研究院「数字经济」宽口径 ＋ 国家统计局、工业和信息化部公开指标　｜　数据年份各异，详见各图标注</p>
+  </header>
+
+  <section class="kpi">
+    <div class="kc"><p class="lab">2024 年数字经济规模</p>
+      <p class="num">59.2<small>万亿元</small></p>
+      <p class="delta">同比名义 +9.69%，高于 GDP 名义增速 5.5 个百分点</p></div>
+    <div class="kc"><p class="lab">2024 年占 GDP 比重</p>
+      <p class="num">43.8<small>%</small></p>
+      <p class="delta">较 2023 年提升 1.0 个百分点</p></div>
+    <div class="kc"><p class="lab">规上工业企业数字化改造比例</p>
+      <p class="num">89.6<small>%</small></p>
+      <p class="delta">2025 年末；设备普及率 57.7%</p></div>
+    <div class="kc"><p class="lab">关键工序数控化率</p>
+      <p class="num">66.8<small>%</small></p>
+      <p class="delta warn">距 2027 年 75% 目标差 8.2 个百分点</p></div>
+  </section>
+
+  <section class="grid">
+    <div class="card s8">
+      <h2>规模与占比（2020—2024）</h2>
+      <p class="cap">四年净增 20.0 万亿元，累计 +51.0%，占比提升 5.2 个百分点</p>
+      <div class="legend"><span><i class="sw"></i>数字经济规模（万亿元）</span><span><i class="sl"></i>占 GDP 比重（%）</span></div>
+      <svg viewBox="0 0 660 360" width="100%" role="img" aria-label="2020至2024年数字经济规模柱状图与占GDP比重折线">
+<line x1="54" y1="296.0" x2="600" y2="296.0" stroke="#EDF0F3"/>
+<text x="45" y="300.0" text-anchor="end" class="ax">0</text>
+<line x1="54" y1="258.6" x2="600" y2="258.6" stroke="#EDF0F3"/>
+<text x="45" y="262.6" text-anchor="end" class="ax">10</text>
+<line x1="54" y1="221.1" x2="600" y2="221.1" stroke="#EDF0F3"/>
+<text x="45" y="225.1" text-anchor="end" class="ax">20</text>
+<line x1="54" y1="183.7" x2="600" y2="183.7" stroke="#EDF0F3"/>
+<text x="45" y="187.7" text-anchor="end" class="ax">30</text>
+<line x1="54" y1="146.3" x2="600" y2="146.3" stroke="#EDF0F3"/>
+<text x="45" y="150.3" text-anchor="end" class="ax">40</text>
+<line x1="54" y1="108.9" x2="600" y2="108.9" stroke="#EDF0F3"/>
+<text x="45" y="112.9" text-anchor="end" class="ax">50</text>
+<line x1="54" y1="71.4" x2="600" y2="71.4" stroke="#EDF0F3"/>
+<text x="45" y="75.4" text-anchor="end" class="ax">60</text>
+<line x1="54" y1="34.0" x2="600" y2="34.0" stroke="#EDF0F3"/>
+<text x="45" y="38.0" text-anchor="end" class="ax">70</text>
+<text x="609" y="300.0" class="ax teal">30%</text>
+<text x="609" y="169.0" class="ax teal">40%</text>
+<text x="609" y="38.0" class="ax teal">50%</text>
+<rect x="86.6" y="149.3" width="44" height="146.7" rx="3" fill="#B5D4F4"/>
+<text x="108.6" y="142.3" text-anchor="middle" class="val navy">39.2</text>
+<rect x="195.8" y="125.7" width="44" height="170.3" rx="3" fill="#B5D4F4"/>
+<text x="217.8" y="118.7" text-anchor="middle" class="val navy">45.5</text>
+<rect x="305.0" y="108.1" width="44" height="187.9" rx="3" fill="#B5D4F4"/>
+<text x="327.0" y="101.1" text-anchor="middle" class="val navy">50.2</text>
+<rect x="414.2" y="94.3" width="44" height="201.7" rx="3" fill="#B5D4F4"/>
+<text x="436.2" y="87.3" text-anchor="middle" class="val navy">53.9</text>
+<rect x="523.4" y="74.4" width="44" height="221.6" rx="3" fill="#B5D4F4"/>
+<text x="545.4" y="67.4" text-anchor="middle" class="val navy">59.2</text>
+<polyline points="108.6,183.3 217.8,167.6 327.0,145.4 436.2,128.3 545.4,115.2" fill="none" stroke="#0F6E56" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="108.6" cy="183.3" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="2.5"/>
+<text x="108.6" y="171.3" text-anchor="middle" class="val teal">38.6</text>
+<circle cx="217.8" cy="167.6" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="2.5"/>
+<text x="217.8" y="155.6" text-anchor="middle" class="val teal">39.8</text>
+<circle cx="327.0" cy="145.4" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="2.5"/>
+<text x="327.0" y="133.4" text-anchor="middle" class="val teal">41.5</text>
+<circle cx="436.2" cy="128.3" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="2.5"/>
+<text x="436.2" y="116.3" text-anchor="middle" class="val teal">42.8</text>
+<circle cx="545.4" cy="115.2" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="2.5"/>
+<text x="545.4" y="103.2" text-anchor="middle" class="val teal">43.8</text>
+<text x="108.6" y="318" text-anchor="middle" class="ax">2020</text>
+<text x="217.8" y="318" text-anchor="middle" class="ax">2021</text>
+<text x="327.0" y="318" text-anchor="middle" class="ax">2022</text>
+<text x="436.2" y="318" text-anchor="middle" class="ax">2023</text>
+<text x="545.4" y="318" text-anchor="middle" class="ax">2024</text>
+</svg>
+    </div>
+
+    <div class="card s4">
+      <h2>内部结构</h2>
+      <p class="cap">数字经济约八成来自传统产业融合</p>
+      <svg viewBox="0 0 300 96" width="100%" role="img" aria-label="2023年数字经济内部结构：产业数字化81.3%，数字产业化18.7%">
+<rect x="0.0" y="18" width="243.9" height="34" fill="#185FA5"/>
+<text x="121.9" y="41" text-anchor="middle" class="seg" fill="#fff">81.3%</text>
+<rect x="243.9" y="18" width="56.1" height="34" fill="#B5D4F4"/>
+<text x="271.9" y="41" text-anchor="middle" class="seg" fill="#1A3A6B">18.7%</text>
+<text x="0" y="76" class="ax">产业数字化（融合部分）</text>
+<text x="300" y="76" text-anchor="end" class="ax">数字产业化</text>
+<text x="0" y="94" class="ax3">2023 年，信通院口径</text>
+</svg>
+      <ul class="plist" style="margin-top:12px">
+        <li><span>数字产业化</span><b>18.7%</b></li>
+        <li><span>产业数字化</span><b>81.3%</b></li>
+      </ul>
+    </div>
+
+    <div class="card s4">
+      <h2>三次产业渗透率</h2>
+      <p class="cap">服务业最深，工业居中，农业刚起步</p>
+      <svg viewBox="0 0 300 140" width="100%" role="img" aria-label="2023年三次产业数字经济渗透率：第三产业45.63%，第二产业25.03%，第一产业10.78%">
+<text x="0" y="26" class="ax">第三产业</text>
+<rect x="58" y="14" width="208" height="18" rx="3" fill="#F1F4F7"/>
+<rect x="58" y="14" width="189.8" height="18" rx="3" fill="#185FA5" opacity="1.0"/>
+<text x="255.8" y="27" class="val navy">45.63%</text>
+<text x="0" y="68" class="ax">第二产业</text>
+<rect x="58" y="56" width="208" height="18" rx="3" fill="#F1F4F7"/>
+<rect x="58" y="56" width="104.1" height="18" rx="3" fill="#185FA5" opacity="0.8200000000000001"/>
+<text x="170.1" y="69" class="val navy">25.03%</text>
+<text x="0" y="110" class="ax">第一产业</text>
+<rect x="58" y="98" width="208" height="18" rx="3" fill="#F1F4F7"/>
+<rect x="58" y="98" width="44.8" height="18" rx="3" fill="#185FA5" opacity="0.64"/>
+<text x="110.8" y="111" class="val navy">10.78%</text>
+<text x="58" y="136" class="ax3">2023 年，信通院口径；上限 50%</text>
+</svg>
+    </div>
+
+    <div class="card s4">
+      <h2>「十四五」目标进度</h2>
+      <p class="cap">核心产业占比已提前达标，数控化率仍在爬坡</p>
+      <svg viewBox="0 0 300 190" width="100%" role="img" aria-label="政策目标完成进度：数控化率66.8%对目标75%，核心产业占比10.5%已超过10%目标">
+<text x="0" y="20" class="ax">关键工序数控化率</text>
+<rect x="0" y="28" width="300" height="10" rx="5" fill="#F1F4F7"/>
+<rect x="0" y="28" width="267.2" height="10" rx="5" fill="#185FA5"/>
+<text x="300" y="20" text-anchor="end" class="val navy">66.8%</text>
+<text x="0" y="56" class="ax3">目标 75%　·　2025年6月</text>
+<text x="0" y="78" class="ax">中小企业上云率</text>
+<rect x="0" y="86" width="300" height="10" rx="5" fill="#F1F4F7"/>
+<text x="300" y="78" text-anchor="end" class="val navy">无数据</text>
+<text x="0" y="114" class="ax3">目标 40%　·　无官方统计值</text>
+<text x="0" y="136" class="ax">核心产业增加值占GDP</text>
+<rect x="0" y="144" width="300" height="10" rx="5" fill="#F1F4F7"/>
+<rect x="0" y="144" width="300.0" height="10" rx="5" fill="#0F6E56"/>
+<text x="300" y="136" text-anchor="end" class="val navy">10.5%</text>
+<text x="0" y="172" class="ax3">目标 10%　·　2024年，已超额</text>
+</svg>
+    </div>
+
+    <div class="card s4">
+      <h2>城市试点（三批累计）</h2>
+      <p class="cap">政策工具从「给资金」转向「给路径」</p>
+      <ul class="plist">
+        <li><span>试点城市</span><b>约 100 <em>个</em></b></li>
+        <li><span>推动转型企业</span><b>4 <em>万家以上</em></b></li>
+        <li><span>其中专精特新</span><b>1 <em>万家</em></b></li>
+        <li><span>二级及以上达标要求</span><b>≥90 <em>%</em></b></li>
+        <li><span>国家级「小巨人」</span><b>100 <em>%二级以上</em></b></li>
+      </ul>
+    </div>
+
+    <div class="card s12">
+      <h2>原始数据与自洽校验</h2>
+      <p class="cap">「规模 ÷ 占比」反推的现价 GDP 与统计局公布值偏差均在 ±0.2% 以内</p>
+      <table>
+        <thead><tr><th>年份</th><th>规模（万亿元）</th><th>占 GDP 比重</th><th>同比名义增速（%）</th><th>反推 GDP（万亿元）</th></tr></thead>
+        <tbody><tr><td>2020</td><td class='n'>39.2</td><td class='n'>38.6%</td><td class='n'>9.70</td><td class='n'>101.55</td></tr>
+<tr><td>2021</td><td class='n'>45.5</td><td class='n'>39.8%</td><td class='n'>16.20</td><td class='n'>114.32</td></tr>
+<tr><td>2022</td><td class='n'>50.2</td><td class='n'>41.5%</td><td class='n'>10.30</td><td class='n'>120.96</td></tr>
+<tr><td>2023</td><td class='n'>53.9</td><td class='n'>42.8%</td><td class='n'>7.39</td><td class='n'>125.93</td></tr>
+<tr><td>2024</td><td class='n'>59.2</td><td class='n'>43.8%</td><td class='n'>9.69</td><td class='n'>135.16</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <b>数据来源</b>：中国信息通信研究院《中国数字经济发展白皮书（2021年）》《中国数字经济发展研究报告（2024年）》《中国数字经济发展研究报告（2025年）》；
+    国家统计局《2024 年全国数字经济核心产业增加值占 GDP 比重为 10.5%》及规上工业企业数字化情况；
+    工业和信息化部《中小企业数字化赋能专项行动方案（2025—2027年）》（工信部联企业〔2024〕239号）、城市试点相关通知。<br>
+    <b>口径提示</b>：本页 43.8% 为信通院宽口径（含产业数字化），与统计局窄口径「核心产业增加值占比 10.5%」不是同一指标，不可互相校验；
+    「十四五」10% 目标对应的是窄口径，2024 年已提前完成。三次产业渗透率与内部结构为 2023 年数据，KPI 为 2024—2025 年数据，**跨年不可混读**。<br>
+    <b>制图</b>：2026-11-02　｜　增速为名义值，未剔除价格因素
+  </footer>
+</div>
+</body>
+</html>

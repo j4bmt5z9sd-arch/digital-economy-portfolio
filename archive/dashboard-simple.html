@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字经济指标数据看板</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#F3F6FA;color:#1C2B3A;line-height:1.6;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:36px 20px 56px;
+  }
+  .page{max-width:1080px;margin:0 auto}
+
+  h1{font-size:26px;font-weight:600;color:#14335C;letter-spacing:-.01em}
+  .sub{font-size:13px;color:#5A6B7B;margin-top:8px}
+
+  .verdict{
+    display:flex;gap:14px;align-items:flex-start;
+    background:#EAF1F8;border:1px solid #D3E2F0;border-left:4px solid #1B4E7A;
+    border-radius:10px;padding:16px 20px;margin-top:18px;
+  }
+  .verdict .tag{
+    flex:none;font-size:11.5px;font-weight:600;color:#fff;background:#1B4E7A;
+    padding:3px 9px;border-radius:5px;letter-spacing:.06em;margin-top:2px;
+  }
+  .verdict p{font-size:14px;color:#14335C;line-height:1.75}
+
+  .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+  .card{background:#fff;border:1px solid #DDE5EE;border-radius:14px;padding:20px 22px 12px}
+  .card h2{font-size:14.5px;font-weight:600;color:#14335C}
+  .card p{font-size:12px;color:#8296A8;margin-top:2px;margin-bottom:8px}
+
+  .ax{font-size:11.5px;fill:#8296A8;font-family:inherit}
+  .val{font-family:inherit}
+  .num{font-variant-numeric:tabular-nums}
+
+  footer{
+    margin-top:24px;padding-top:16px;border-top:1px solid #DDE5EE;
+    font-size:12px;color:#8296A8;line-height:1.8;
+  }
+  footer b{color:#5A6B7B;font-weight:600}
+
+  @media (max-width:820px){
+    .charts{grid-template-columns:1fr}
+    h1{font-size:22px}
+    .verdict{flex-direction:column;gap:8px}
+  }
+  @media print{ body{background:#fff;padding:0} .card{border:none;padding:0} }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>数字经济指标数据看板（2020—2024）</h1>
+  <p class="sub">数据来源：中国信息通信研究院　｜　口径：数字经济宽口径（数字产业化＋产业数字化）</p>
+
+  <div class="verdict">
+    <span class="tag">核心结论</span>
+    <p>2020—2024 年，我国数字经济规模由 39.2 万亿元增至 59.2 万亿元，四年累计增长 51.0%；占 GDP 比重由 38.6% 升至 43.8%，提升 5.2 个百分点——数字经济已从增长的“亮点”转为国民经济的基本盘之一。</p>
+  </div>
+
+  <div class="charts">
+
+    <!-- 柱状图：数字经济规模 -->
+    <div class="card">
+      <h2>数字经济规模（万亿元）</h2>
+      <p>单位：万亿元　｜　2020—2024</p>
+      <svg viewBox="0 0 520 300" width="100%" role="img"
+           aria-label="柱状图：2020至2024年数字经济规模分别为39.2、45.5、50.2、53.9、59.2万亿元，逐年上升">
+        <line x1="48" y1="250" x2="500" y2="250" stroke="#C9D6E2"/>
+        <line x1="48" y1="185.4" x2="500" y2="185.4" stroke="#E8EEF5"/>
+        <line x1="48" y1="120.9" x2="500" y2="120.9" stroke="#E8EEF5"/>
+        <line x1="48" y1="56.3" x2="500" y2="56.3" stroke="#E8EEF5"/>
+        <text class="ax" x="40" y="254" text-anchor="end">0</text>
+        <text class="ax" x="40" y="189.4" text-anchor="end">20</text>
+        <text class="ax" x="40" y="124.9" text-anchor="end">40</text>
+        <text class="ax" x="40" y="60.3" text-anchor="end">60</text>
+
+        <rect x="72.2" y="123.4" width="42" height="126.6" rx="3" fill="#2E75B6"/>
+        <rect x="162.6" y="103.1" width="42" height="146.9" rx="3" fill="#2E75B6"/>
+        <rect x="253.0" y="87.9" width="42" height="162.1" rx="3" fill="#2E75B6"/>
+        <rect x="343.4" y="76.0" width="42" height="174.0" rx="3" fill="#2E75B6"/>
+        <rect x="433.8" y="58.9" width="42" height="191.1" rx="3" fill="#1B4E7A"/>
+
+        <text class="val num" x="93.2" y="114.4" text-anchor="middle" font-size="13" font-weight="600" fill="#14335C">39.2</text>
+        <text class="val num" x="183.6" y="94.1" text-anchor="middle" font-size="13" font-weight="600" fill="#14335C">45.5</text>
+        <text class="val num" x="274.0" y="78.9" text-anchor="middle" font-size="13" font-weight="600" fill="#14335C">50.2</text>
+        <text class="val num" x="364.4" y="67.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14335C">53.9</text>
+        <text class="val num" x="454.8" y="49.9" text-anchor="middle" font-size="13" font-weight="600" fill="#14335C">59.2</text>
+
+        <text class="ax" x="93.2" y="272" text-anchor="middle">2020</text>
+        <text class="ax" x="183.6" y="272" text-anchor="middle">2021</text>
+        <text class="ax" x="274.0" y="272" text-anchor="middle">2022</text>
+        <text class="ax" x="364.4" y="272" text-anchor="middle">2023</text>
+        <text class="ax" x="454.8" y="272" text-anchor="middle">2024</text>
+      </svg>
+    </div>
+
+    <!-- 折线图：占 GDP 比重 -->
+    <div class="card">
+      <h2>数字经济占 GDP 比重（%）</h2>
+      <p>单位：%　｜　2020—2024</p>
+      <svg viewBox="0 0 520 300" width="100%" role="img"
+           aria-label="折线图：2020至2024年数字经济占GDP比重分别为38.6%、39.8%、41.5%、42.8%、43.8%，持续上升">
+        <line x1="48" y1="250" x2="500" y2="250" stroke="#C9D6E2"/>
+        <line x1="48" y1="137" x2="500" y2="137" stroke="#E8EEF5"/>
+        <line x1="48" y1="24" x2="500" y2="24" stroke="#E8EEF5"/>
+        <text class="ax" x="40" y="254" text-anchor="end">35</text>
+        <text class="ax" x="40" y="141" text-anchor="end">40</text>
+        <text class="ax" x="40" y="28" text-anchor="end">45</text>
+
+        <polyline points="93.2,168.6 183.6,141.5 274.0,103.1 364.4,73.7 454.8,51.1"
+                  fill="none" stroke="#1B4E7A" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <circle cx="93.2" cy="168.6" r="4.5" fill="#fff" stroke="#1B4E7A" stroke-width="2.5"/>
+        <circle cx="183.6" cy="141.5" r="4.5" fill="#fff" stroke="#1B4E7A" stroke-width="2.5"/>
+        <circle cx="274.0" cy="103.1" r="4.5" fill="#fff" stroke="#1B4E7A" stroke-width="2.5"/>
+        <circle cx="364.4" cy="73.7" r="4.5" fill="#fff" stroke="#1B4E7A" stroke-width="2.5"/>
+        <circle cx="454.8" cy="51.1" r="4.5" fill="#fff" stroke="#1B4E7A" stroke-width="2.5"/>
+
+        <text class="val num" x="93.2" y="186" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1B4E7A">38.6%</text>
+        <text class="val num" x="183.6" y="159" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1B4E7A">39.8%</text>
+        <text class="val num" x="274.0" y="120" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1B4E7A">41.5%</text>
+        <text class="val num" x="364.4" y="91" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1B4E7A">42.8%</text>
+        <text class="val num" x="454.8" y="68" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1B4E7A">43.8%</text>
+
+        <text class="ax" x="93.2" y="272" text-anchor="middle">2020</text>
+        <text class="ax" x="183.6" y="272" text-anchor="middle">2021</text>
+        <text class="ax" x="274.0" y="272" text-anchor="middle">2022</text>
+        <text class="ax" x="364.4" y="272" text-anchor="middle">2023</text>
+        <text class="ax" x="454.8" y="272" text-anchor="middle">2024</text>
+      </svg>
+    </div>
+
+  </div>
+
+  <footer>
+    <b>数据来源</b>：中国信息通信研究院《中国数字经济发展白皮书（2021年）》、《中国数字经济发展研究报告（2024年）》、《中国数字经济发展研究报告（2025年）》；
+    2021—2022 年数值转引自《数字中国发展报告（2022年）》所列表格。<br>
+    <b>口径说明</b>：本页采用信通院「数字经济」宽口径（数字产业化＋产业数字化），与国家统计局「数字经济核心产业增加值」窄口径（2024 年为 10.5%）不可混用。<br>
+    <b>制表</b>：2026-11-02
+  </footer>
+
+</div>
+</body>
+</html>

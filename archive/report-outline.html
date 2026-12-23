@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>实验报告 · 结构速览｜瞿同学</title>
+<style>
+  :root{
+    --paper:#fff;--ink:#111;--ink-2:#2e2e2e;--mute:#7a7a7a;--line:#e4e4e1;--line-2:#efefec;--panel:#f7f7f5;
+    --serif:"Songti SC","Noto Serif SC","STSong",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:56px 28px 80px}
+  .back{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--mute);text-decoration:none;display:inline-block;margin-bottom:34px}
+  .back:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:.02em;margin:0 0 6px}
+  .sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mute);margin:0 0 26px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 42px}
+  .stats div{padding:16px 0;border-right:1px solid var(--line-2)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2}
+  .stats span{font-size:10px;font-family:var(--mono);letter-spacing:.12em;color:var(--mute)}
+  h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+  h2 i{font-family:var(--mono);font-size:10px;font-style:normal;color:var(--mute);letter-spacing:.14em;margin-right:10px}
+  p{margin:0 0 1em;color:var(--ink-2)}
+  ol.tasks{list-style:none;margin:0;padding:0;counter-reset:t}
+  ol.tasks li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+  ol.tasks li::before{content:"0" counter(t);font-family:var(--mono);font-size:11px;color:var(--mute);padding-top:4px}
+  ol.tasks b{display:block;font-size:15px;margin-bottom:2px}
+  ol.tasks span{font-size:13px;color:#555}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:0 0 8px}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-align:left;color:var(--mute);font-weight:400;
+     border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 8px}
+  td{border-bottom:1px solid var(--line-2);padding:7px 8px;vertical-align:top}
+  td:first-child{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+  .note{margin-top:34px;padding:16px 18px;background:var(--panel);border-left:3px solid var(--ink);font-size:13px;color:var(--ink-2)}
+  .note b{font-weight:600}
+  @media (max-width:560px){
+    .wrap{padding:36px 18px 60px}
+    h1{font-size:26px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stats div:nth-child(2n){border-right:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html#archive">← 返回个人主页 / 档案库</a>
+  <h1>智能体工作流实验报告</h1>
+  <p class="sub">数字经济技术基础 · 2026 秋 · 结构速览</p>
+
+  <div class="stats">
+    <div><b>20</b><span>页</span></div>
+    <div><b>16</b><span>张三线表</span></div>
+    <div><b>13</b><span>张过程截图</span></div>
+    <div><b>4</b><span>个递进任务</span></div>
+  </div>
+
+  <p>报告按四个递进任务组织，每个任务都保留“我怎么问 → 它怎么答 → 我核了什么”三段；所有数据与结论后附来源表，图片为过程中真实截图，未做删改。</p>
+
+  <h2><i>01</i>四个任务</h2>
+  <ol class="tasks">
+    <li><div><b>提示词工程</b><span>同一任务的四种写法对比：无结构指令 / 角色设定 / 角色＋任务＋约束 / 追加自检清单，记录输出差异与失败点。</span></div></li>
+    <li><div><b>政策调研与来源校验</b><span>围绕“数字经济赋能中小企业”，检索一手政策文件，逐条落到文号、发布日期与原文位置，形成 7 条可回溯来源。</span></div></li>
+    <li><div><b>数据获取、可视化与陷阱测试</b><span>取 2020—2024 数字经济规模与占比，做柱线组合与两版看板；专门测试“算不出的指标”，观察模型是否编数。</span></div></li>
+    <li><div><b>多模态生成与看板构建</b><span>文生图做产品概念海报（负向约束迭代），再把前三个任务的产出整理成可交付的单文件看板。</span></div></li>
+  </ol>
+
+  <h2><i>02</i>16 张表的分布</h2>
+  <table>
+    <tr><th>任务</th><th>表格</th><th>用来固定什么</th></tr>
+    <tr><td>一</td><td>工作模式 · 提示词要素 · 设备与路线 · 产出物 · 版本对比</td><td>把“怎么问”变成可复现的步骤</td></tr>
+    <tr><td>二</td><td>文档结构 · 来源核查 · 来源清单</td><td>每条结论都能回到原文位置</td></tr>
+    <tr><td>三</td><td>主数据 · 交叉校验 · 替代指标 · 口径对照 · 测试判定</td><td>两个数是否自洽、算不出的指标怎么处理</td></tr>
+    <tr><td>四</td><td>海报要素 · 看板对比</td><td>生成结果与交付形态的取舍</td></tr>
+  </table>
+
+  <h2><i>03</i>13 张过程截图</h2>
+  <p>覆盖四个任务的关键节点：提示词改写前后对比 3 张、政策原文与检索结果 3 张、数据表与图表迭代 4 张、海报生成与看板成品 3 张。截图为操作现场原图，保留时间戳与界面信息。</p>
+
+  <h2><i>04</i>结论</h2>
+  <p>模型在“有明确来源”的问题上表现稳定，但在“算不出的指标”上会给出看似合理的估计值——只有在怀疑式追问（这个数怎么算的、分母是什么）下才会承认无法计算。因此工作流的关键不是提示词多漂亮，而是<b>每一步都留下可核对的痕迹</b>。</p>
+
+  <div class="note">
+    <b>关于全文：</b>20 页完整报告（含 16 张表与 13 张截图原图）作为课程作业提交，不在网页公开；如需查阅可联系本人。本页仅呈现结构与方法，方便快速判断内容密度。
+  </div>
+</div>
+</body>
+</html>
